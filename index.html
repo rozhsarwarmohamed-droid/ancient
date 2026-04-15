@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>7.4 Secret Messages – Grade 3 ESL</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=IM+Fell+English+SC&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#c8bca2;--card:#f0ebe0;--card2:#e5dfd0;
+  --green:#b5860d;--gold:#d4af37;--red:#8b2e1a;
+  --blue:#6a8fa8;--purple:#9b72af;--pink:#c46a6a;
+  --text:#1a0e00;--muted:#5a3d22;
+}
+html,body{height:100%;overflow:hidden}
+body{font-family:'IM Fell English SC',serif;background:var(--bg);color:var(--text);
+  display:flex;flex-direction:column;position:relative}
+
+/* ── ROMAN MARBLE / POLISHED STONE BG ── */
+body::before{content:'';position:fixed;inset:0;
+  background:
+    /* Atrium skylight — warm sun from above */
+    radial-gradient(ellipse 90% 55% at 50% -8%, rgba(255,248,210,.65) 0%, transparent 68%),
+    /* Pompeian red warmth — lower-left corner (fresco shadow) */
+    radial-gradient(ellipse 55% 45% at 0% 100%, rgba(139,46,26,.20) 0%, transparent 55%),
+    /* Russet warm accent — upper-right (terracotta glow) */
+    radial-gradient(ellipse 45% 40% at 100% 0%, rgba(180,90,30,.13) 0%, transparent 50%),
+    /* Marble base — cool centre pools */
+    radial-gradient(ellipse 60% 60% at 60% 55%, rgba(220,215,200,.35) 0%, transparent 65%),
+    /* Stone gradient base */
+    linear-gradient(158deg, #eae4d6 0%, #d6cbb2 32%, #c8bca2 62%, #ddd5bf 100%),
+    /* Marble veining 1 — fine white diagonal */
+    repeating-linear-gradient(
+      70deg,
+      transparent 0px, transparent 20px,
+      rgba(255,255,255,.16) 20px, rgba(255,255,255,.16) 22px,
+      transparent 22px, transparent 44px
+    ),
+    /* Marble veining 2 — subtle ochre counter-diagonal */
+    repeating-linear-gradient(
+      -18deg,
+      transparent 0px, transparent 58px,
+      rgba(120,80,30,.045) 58px, rgba(120,80,30,.045) 60px,
+      transparent 60px, transparent 118px
+    );
+  pointer-events:none;z-index:0}
+
+/* Roman stone mosaic floor grout + Greek key border frame */
+body::after{content:'';position:fixed;inset:0;
+  background-image:
+    /* Stone mosaic grout lines — horizontal */
+    repeating-linear-gradient(
+      0deg,
+      transparent 0px, transparent 47px,
+      rgba(139,46,26,.045) 47px, rgba(139,46,26,.045) 48px
+    ),
+    /* Stone mosaic grout lines — vertical */
+    repeating-linear-gradient(
+      90deg,
+      transparent 0px, transparent 47px,
+      rgba(139,46,26,.045) 47px, rgba(139,46,26,.045) 48px
+    ),
+    /* Faint diagonal fresco plaster texture */
+    repeating-linear-gradient(
+      45deg,
+      transparent 0px, transparent 6px,
+      rgba(200,180,130,.018) 6px, rgba(200,180,130,.018) 7px
+    );
+  /* Layered Roman border frame — innermost gold line, then stone, then red */
+  box-shadow:
+    inset 0 0 0 4px  rgba(139,46,26,.38),
+    inset 0 0 0 7px  rgba(212,175,55,.22),
+    inset 0 0 0 11px rgba(139,46,26,.16),
+    inset 0 0 0 15px rgba(212,175,55,.11),
+    inset 0 0 0 22px rgba(139,46,26,.06),
+    /* Vignette — darken corners like aged fresco */
+    inset 0 0 120px rgba(80,40,10,.14);
+  pointer-events:none;z-index:1}
+
+/* ── TOP BAR ── */
+.top-bar{display:flex;justify-content:space-between;align-items:center;
+  padding:10px 22px;background:rgba(0,0,0,.65);
+  border-bottom:2px solid var(--gold);flex-shrink:0;position:relative;z-index:10;
+  box-shadow:0 2px 18px rgba(212,175,55,.12)}
+.lesson-title{font-family:'Cinzel Decorative',cursive;font-size:18px;
+  color:var(--gold);letter-spacing:3px;text-shadow:0 0 14px rgba(212,175,55,.5)}
+.slide-counter{font-size:15px;color:var(--muted)}
+
+/* ── PROGRESS ── */
+.progress-bar{height:5px;background:rgba(255,255,255,.08);flex-shrink:0;position:relative;z-index:10}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--blue));
+  transition:width .5s ease;border-radius:0 3px 3px 0}
+
+/* ── SLIDE CONTAINER ── */
+.slide-container{flex:1;overflow:hidden;position:relative;z-index:5}
+.slide{position:absolute;inset:0;padding:24px 32px 12px;display:none;
+  flex-direction:column;align-items:center;overflow-y:auto;gap:14px;
+  -webkit-overflow-scrolling:touch;touch-action:pan-y}
+.slide.active{display:flex;animation:sIn .35s ease}
+@keyframes sIn{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:translateX(0)}}
+
+/* ── HEADINGS ── */
+.sh{font-family:'Cinzel Decorative',cursive;letter-spacing:3px;text-align:center;line-height:1.1}
+.sh-xl{font-size:48px}.sh-lg{font-size:36px}.sh-md{font-size:28px}
+
+/* ── CARDS ── */
+.card{background:var(--card);border-radius:10px;padding:20px 26px;width:100%;
+  max-width:960px;border:1.5px solid rgba(200,150,60,.22)}
+.card.glow-green{border-color:var(--green);box-shadow:0 0 22px rgba(181,134,13,.15)}
+.card.glow-gold{border-color:var(--gold);box-shadow:0 0 22px rgba(212,175,55,.15)}
+.card.glow-blue{border-color:var(--blue);box-shadow:0 0 22px rgba(106,143,168,.15)}
+
+/* ── BOTTOM NAV ── */
+.bot-nav{display:flex;justify-content:space-between;align-items:center;
+  padding:12px 22px;background:rgba(0,0,0,.5);
+  border-top:1px solid rgba(200,150,60,.25);flex-shrink:0;position:relative;z-index:10}
+.nav-btn{font-family:'Cinzel Decorative',cursive;font-size:16px;letter-spacing:2px;
+  padding:14px 36px;border-radius:6px;border:none;cursor:pointer;
+  transition:all .18s;min-width:160px;min-height:58px;touch-action:manipulation}
+.nav-btn:active{transform:scale(.94)}
+.btn-prev{background:rgba(232,220,200,.08);color:var(--text);border:1px solid rgba(200,150,60,.2)}
+.btn-prev:disabled{opacity:.3;cursor:default}
+.btn-next{background:var(--gold);color:#1a0e00;box-shadow:0 4px 20px rgba(212,175,55,.35)}
+.btn-next:disabled{opacity:.35;cursor:default}
+.slide-label{font-size:15px;color:var(--muted);text-align:center;font-family:'IM Fell English SC',serif}
+
+/* ── BUTTONS ── */
+.btn{font-family:'Cinzel Decorative',cursive;font-size:18px;letter-spacing:2px;
+  padding:14px 32px;border-radius:6px;border:2.5px solid;cursor:pointer;
+  transition:all .2s;min-height:56px;touch-action:manipulation}
+.btn:active{transform:scale(.93)}
+.btn-outline-green{background:transparent;color:var(--green);border-color:var(--green)}
+.btn-outline-green:hover,.btn-outline-green:active{background:var(--green);color:#1a0e00}
+.btn-outline-gold{background:transparent;color:var(--gold);border-color:var(--gold)}
+.btn-outline-gold:hover,.btn-outline-gold:active{background:var(--gold);color:#1a0e00}
+.btn-solid-green{background:var(--green);color:#1a0e00;border-color:var(--green)}
+.btn-solid-purple{background:var(--purple);color:#1a0e00;border-color:var(--purple)}
+
+/* ── RESET BUTTON ── */
+.btn-reset{font-family:'Cinzel Decorative',cursive;font-size:13px;letter-spacing:1px;
+  padding:10px 22px;border-radius:6px;border:1.5px solid rgba(200,150,60,.25);
+  background:rgba(200,150,60,.05);color:var(--muted);cursor:pointer;
+  transition:all .2s;min-height:44px;touch-action:manipulation;display:inline-flex;
+  align-items:center;gap:6px}
+.btn-reset:hover,.btn-reset:active{background:rgba(200,150,60,.14);color:var(--text);
+  border-color:rgba(200,150,60,.5)}
+.reset-row{display:flex;justify-content:flex-end;width:100%;max-width:960px;
+  padding-top:4px}
+
+/* ── TIP BOX ── */
+.tip{background:rgba(212,175,55,.07);border-left:4px solid var(--gold);
+  padding:14px 18px;border-radius:6px;font-size:17px;width:100%;max-width:920px}
+
+/* ══════════════════════════════
+   SLIDE 1 – TITLE
+══════════════════════════════ */
+.badge{font-size:14px;background:var(--purple);color:#e8dcc8;padding:7px 18px;
+  border-radius:6px;font-weight:900;letter-spacing:1px}
+.hero-emoji{font-size:90px;line-height:1;filter:drop-shadow(0 0 20px rgba(212,175,55,.45))}
+.obj-box{background:rgba(212,175,55,.07);border:2.5px solid var(--gold);
+  border-radius:10px;padding:22px 30px;font-size:22px;text-align:center;
+  max-width:650px;width:100%;line-height:1.7}
+
+/* ══════════════════════════════
+   SLIDE 2 – WARM-UP
+══════════════════════════════ */
+.warmup-q{font-size:26px;font-weight:800;text-align:center;line-height:1.5}
+.ynbtns{display:flex;gap:24px;margin-top:24px;flex-wrap:wrap;justify-content:center}
+.yn-btn{font-family:'Cinzel Decorative',cursive;font-size:24px;letter-spacing:2px;
+  padding:18px 56px;border-radius:6px;border:none;cursor:pointer;
+  transition:all .2s;min-width:190px;min-height:72px;touch-action:manipulation}
+.yn-btn:active{transform:scale(.93)}
+.yn-yes{background:var(--green);color:#1a0e00}
+.yn-no{background:var(--red);color:#e8dcc8}
+#warmup-resp{display:none;text-align:center;margin-top:18px;
+  font-size:22px;font-weight:800;color:var(--green)}
+
+/* ══════════════════════════════
+   SLIDE 3 – READING
+══════════════════════════════ */
+.reading-text{font-size:19px;line-height:1.75;max-width:860px}
+.reading-text p{margin-bottom:14px}
+
+/* ══════════════════════════════
+   SLIDE 4 – CAESAR CIPHER TABLE
+══════════════════════════════ */
+.cipher-tbl{width:100%;border-collapse:collapse;font-family:'Courier Prime',monospace;font-size:26px}
+.cipher-tbl td{text-align:center;padding:12px 6px;border:2px solid rgba(200,150,60,.18);
+  cursor:pointer;transition:all .18s;user-select:none;touch-action:manipulation}
+.cipher-tbl tr:first-child td{background:rgba(212,175,55,.14);color:var(--gold);border-color:rgba(212,175,55,.4)}
+.cipher-tbl tr:last-child td{background:rgba(181,134,13,.1);color:var(--green);border-color:rgba(181,134,13,.35)}
+.cipher-tbl td.hi{background:rgba(232,220,200,.22)!important;transform:scale(1.12);border-color:var(--text)!important;color:var(--text)!important}
+.cipher-tbl td:active{transform:scale(.9)}
+#cipher-demo{text-align:center;min-height:44px;font-size:22px;
+  color:var(--purple);font-weight:800;padding:8px 0;transition:all .3s}
+
+/* ══════════════════════════════
+   SLIDE 5 – EXERCISE 2 (DECODE)
+══════════════════════════════ */
+.encoded-msg{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.word-grp{display:flex;gap:6px;background:rgba(200,150,60,.04);
+  padding:10px;border-radius:8px}
+.lcard{width:58px;height:78px;perspective:200px;cursor:pointer;touch-action:manipulation}
+.lcard-inner{width:100%;height:100%;position:relative;transform-style:preserve-3d;
+  transition:transform .45s;border-radius:6px;will-change:transform}
+.lcard.flipped .lcard-inner{transform:rotateY(180deg)}
+.lfront,.lback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  border-radius:6px;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  font-family:'Courier Prime',monospace;font-size:26px;font-weight:bold}
+.lfront{background:rgba(212,175,55,.15);border:2px solid var(--gold);color:var(--gold)}
+.lback{background:rgba(181,134,13,.15);border:2px solid var(--green);color:var(--green);
+  transform:rotateY(180deg)}
+#decoded-result{width:100%;max-width:960px}
+.action-card{background:linear-gradient(135deg,rgba(181,134,13,.1),rgba(106,143,168,.1));
+  border:3px solid var(--green);border-radius:16px;padding:28px;text-align:center;
+  animation:gp 2s infinite}
+@keyframes gp{0%,100%{box-shadow:0 0 18px rgba(181,134,13,.3)}50%{box-shadow:0 0 40px rgba(181,134,13,.65)}}
+
+/* ══════════════════════════════
+   SLIDE 6 – NUMBER GRID EXPLAIN
+══════════════════════════════ */
+.num-grid{border-collapse:collapse;font-family:'Courier Prime',monospace;font-size:22px}
+.num-grid td{width:64px;height:64px;text-align:center;
+  border:2px solid rgba(200,150,60,.2);transition:all .25s;cursor:pointer;
+  touch-action:manipulation}
+.num-grid .rh{color:var(--blue);font-weight:bold;background:rgba(106,143,168,.12);border-color:rgba(106,143,168,.5)}
+.num-grid .ch{color:var(--red);font-weight:bold;background:rgba(139,46,26,.12);border-color:rgba(139,46,26,.5)}
+.num-grid .lc{background:rgba(232,220,200,.04);color:var(--text)}
+.num-grid .lc.hi{background:rgba(181,134,13,.28);color:var(--green);border-color:var(--green);
+  transform:scale(1.08);font-size:26px;font-weight:bold}
+.num-grid .lc.chi{background:rgba(139,46,26,.15)}
+.num-grid .lc.rhi{background:rgba(106,143,168,.15)}
+.how-box{background:rgba(200,150,60,.06);border-radius:8px;padding:16px;margin-top:10px;text-align:center}
+
+/* ══════════════════════════════
+   SLIDE 7 – EXERCISE 3
+══════════════════════════════ */
+.num-codes{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.ncp{display:flex;flex-direction:column;align-items:center;gap:4px}
+.ncbtn{font-family:'Courier Prime',monospace;font-size:22px;
+  padding:10px 12px;border-radius:6px;border:2px solid var(--gold);
+  background:rgba(212,175,55,.1);color:var(--gold);cursor:pointer;
+  min-width:54px;transition:all .2s;touch-action:manipulation}
+.ncbtn:active{transform:scale(.88)}
+.ncbtn.solved{border-color:var(--green);background:rgba(181,134,13,.13);color:var(--green)}
+.ncltr{font-family:'Courier Prime',monospace;font-size:24px;
+  color:var(--green);min-height:34px;display:flex;align-items:center;justify-content:center}
+.spacer{width:14px}
+#msg1result,#msg2result{display:none;text-align:center;margin-top:10px;
+  font-family:'Cinzel Decorative',cursive;font-size:30px;color:var(--green);letter-spacing:2px}
+
+/* ══════════════════════════════
+   SLIDE 8 – BONUS / WRAP-UP
+══════════════════════════════ */
+.name-inp{font-family:'Courier Prime',monospace;font-size:30px;
+  padding:14px 20px;border-radius:8px;border:2.5px solid var(--gold);
+  background:rgba(212,175,55,.06);color:var(--gold);text-align:center;
+  width:100%;max-width:380px;outline:none;text-transform:uppercase}
+.enc-out{font-family:'Courier Prime',monospace;font-size:32px;
+  color:var(--gold);min-height:50px;text-align:center;letter-spacing:4px;word-break:break-all}
+.summary-row{font-size:19px;line-height:2.1}
+
+/* ══════════════════════════════
+   CONFETTI
+══════════════════════════════ */
+.cfpce{position:fixed;width:11px;height:11px;border-radius:2px;
+  animation:cfall 3.2s ease-in forwards;z-index:9999;pointer-events:none}
+@keyframes cfall{0%{transform:translateY(-20px) rotate(0deg);opacity:1}
+  100%{transform:translateY(105vh) rotate(740deg);opacity:0}}
+
+/* ══════════════════════════════
+   SCROLLBAR
+══════════════════════════════ */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(200,150,60,.2);border-radius:3px}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <div class="lesson-title">🔐 7.4 SECRET MESSAGES</div>
+  <div class="slide-counter" id="sc">1 / 8</div>
+</div>
+<div class="progress-bar"><div class="progress-fill" id="pf" style="width:12.5%"></div></div>
+
+<!-- ═══════════════ SLIDES ═══════════════ -->
+<div class="slide-container">
+
+<!-- ── SLIDE 1: TITLE ── -->
+<div class="slide active" id="s1">
+  <div class="badge">Cambridge Global English · Grade 3 · Pages 118–119</div>
+  <div class="hero-emoji">🕵️</div>
+  <h1 class="sh sh-xl" style="color:var(--green)">SECRET MESSAGES</h1>
+  <p style="font-size:22px;color:var(--muted);text-align:center">Can YOU crack the code?</p>
+  <div class="obj-box">
+    📌 <strong>Today we are going to…</strong><br><br>
+    ✍️ Write messages in <span style="color:var(--gold)">secret codes</span>!
+  </div>
+  <p style="font-size:17px;color:var(--muted);text-align:center">🌍 ESL Grade 3</p>
+</div>
+
+<!-- ── SLIDE 2: WARM-UP ── -->
+<div class="slide" id="s2">
+  <h2 class="sh sh-lg" style="color:var(--purple)">🤔 WARM UP!</h2>
+  <div class="card glow-green">
+    <div class="warmup-q">Have you ever used a secret code<br>or written a secret message?</div>
+    <div class="ynbtns">
+      <button class="yn-btn yn-yes" onclick="warmup('yes')">👍 YES!</button>
+      <button class="yn-btn yn-no"  onclick="warmup('no')">👎 NO!</button>
+    </div>
+    <div id="warmup-resp"></div>
+  </div>
+  <div class="tip">💬 <strong>Talk to a friend:</strong> "What would you do with a secret message?"</div>
+  <div class="card" style="max-width:740px">
+    <p style="font-size:20px;font-weight:700;margin-bottom:10px;color:var(--gold)">🧠 Think about it…</p>
+    <p style="font-size:18px;line-height:1.7">
+      Secret codes are used to send <strong>private messages</strong>. If someone doesn't know the code, they can't read it!<br><br>
+      Famous people like <strong style="color:var(--red)">Julius Caesar</strong> used secret codes thousands of years ago!
+    </p>
+  </div>
+  <!-- RESET -->
+  <div class="reset-row">
+    <button class="btn-reset" onclick="resetS2()">🔄 RESET</button>
+  </div>
+</div>
+
+<!-- ── SLIDE 3: READING ── -->
+<div class="slide" id="s3">
+  <h2 class="sh sh-lg" style="color:var(--blue)">📖 READ &amp; LISTEN</h2>
+  <div class="card glow-blue" style="max-width:900px">
+    <h3 class="sh sh-md" style="color:var(--gold);margin-bottom:16px">🏛️ Secret Codes: A Long History</h3>
+    <div class="reading-text">
+      <p>For thousands of years, people have used <strong style="color:var(--green)">secret codes</strong> to send messages. Only a person who knows the special code can read and understand the message.</p>
+      <p>In ancient times, there were no phones or computers. People wrote messages and gave them to a <strong style="color:var(--gold)">messenger</strong>. If the message was to someone far away, the messenger <em>rode on horseback</em> 🐴.</p>
+      <p><strong style="color:var(--red)">Julius Caesar</strong>, the emperor of ancient Rome, wrote messages to his army in secret code. Sometimes the enemy caught the messenger, but they couldn't read the message because they didn't know the secret code! 🛡️</p>
+    </div>
+  </div>
+  <div class="tip">🎧 Listen and follow along. Can you find <strong>3 facts</strong> about secret codes?</div>
+  <div style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center;max-width:920px;width:100%">
+    <div class="card" style="flex:1;min-width:220px;text-align:center;padding:16px">
+      <div style="font-size:36px">📜</div>
+      <p style="font-size:16px;margin-top:6px">Codes have been used for <strong>thousands</strong> of years</p>
+    </div>
+    <div class="card" style="flex:1;min-width:220px;text-align:center;padding:16px">
+      <div style="font-size:36px">🐎</div>
+      <p style="font-size:16px;margin-top:6px">Messages were delivered by <strong>messengers on horses</strong></p>
+    </div>
+    <div class="card" style="flex:1;min-width:220px;text-align:center;padding:16px">
+      <div style="font-size:36px">⚔️</div>
+      <p style="font-size:16px;margin-top:6px">Caesar wrote to his <strong>army</strong> in secret code</p>
+    </div>
+  </div>
+</div>
+
+<!-- ── SLIDE 4: CAESAR CIPHER ── -->
+<div class="slide" id="s4">
+  <h2 class="sh sh-lg" style="color:var(--gold)">⚔️ CAESAR'S LETTER CODE</h2>
+  <div class="card glow-gold" style="max-width:930px">
+    <p style="font-size:19px;text-align:center;margin-bottom:14px">
+      Each letter has a <strong style="color:var(--gold)">secret partner</strong>. Use the letter <u>above</u> or <u>below</u>!
+    </p>
+    <table class="cipher-tbl" id="ctbl">
+      <tr><td>A</td><td>B</td><td>C</td><td>D</td><td>E</td><td>F</td><td>G</td><td>H</td><td>I</td><td>J</td><td>K</td><td>L</td><td>M</td></tr>
+      <tr><td>N</td><td>O</td><td>P</td><td>Q</td><td>R</td><td>S</td><td>T</td><td>U</td><td>V</td><td>W</td><td>X</td><td>Y</td><td>Z</td></tr>
+    </table>
+    <div id="cipher-demo">👆 Tap any letter to see its secret partner!</div>
+  </div>
+  <div class="tip" style="max-width:930px">
+    📝 <strong>Example:</strong>&nbsp;
+    <span style="color:var(--gold);font-family:'Courier Prime',monospace;font-size:22px">CAT</span>
+    &nbsp;→&nbsp;
+    <span style="color:var(--green);font-family:'Courier Prime',monospace;font-size:22px">PNG</span>
+    &nbsp;&nbsp;(C→P, A→N, T→G)
+  </div>
+  <div class="card" style="max-width:930px;text-align:center">
+    <p style="font-size:18px;margin-bottom:12px;color:var(--muted)">✏️ Practice! What is <strong style="color:var(--text)">DOG</strong> in Caesar's code?</p>
+    <div style="display:flex;gap:18px;justify-content:center;flex-wrap:wrap">
+      <div style="text-align:center">
+        <div style="font-family:'Courier Prime',monospace;font-size:34px;color:var(--gold)">D O G</div>
+        <div style="color:var(--muted);font-size:14px">Original</div>
+      </div>
+      <div style="font-size:30px;align-self:center">→</div>
+      <div style="text-align:center" id="dog-answer">
+        <button class="btn btn-outline-green" onclick="showDog()">Show Answer</button>
+      </div>
+    </div>
+  </div>
+  <!-- RESET -->
+  <div class="reset-row">
+    <button class="btn-reset" onclick="resetS4()">🔄 RESET</button>
+  </div>
+</div>
+
+<!-- ── SLIDE 5: EXERCISE 2 DECODE ── -->
+<div class="slide" id="s5">
+  <h2 class="sh sh-lg" style="color:var(--red)">🔓 CRACK THE CODE! (Exercise 2)</h2>
+  <div class="card glow-green" style="max-width:960px">
+    <p style="font-size:18px;text-align:center;color:var(--muted);margin-bottom:4px">Caesar's secret instruction:</p>
+    <p style="font-size:17px;text-align:center;margin-bottom:16px">👆 <strong>Tap each letter card</strong> to flip and decode it!</p>
+    <div class="encoded-msg" id="enc-msg"></div>
+    <div style="text-align:center;margin-top:20px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+      <button class="btn btn-outline-gold" onclick="revealOneByOne()">🔍 REVEAL ONE BY ONE</button>
+      <button class="btn btn-solid-green" onclick="revealAll5()">✨ REVEAL ALL</button>
+    </div>
+  </div>
+  <div id="decoded-result" style="display:none;width:100%;max-width:960px">
+    <div class="action-card">
+      <div style="font-size:19px;color:var(--muted);margin-bottom:6px">The message says…</div>
+      <div class="sh sh-xl" style="color:var(--green);margin-bottom:14px" id="full-decoded"></div>
+      <div style="font-size:24px">Now everyone <strong>DO IT!</strong> 🦵😄</div>
+    </div>
+  </div>
+  <!-- RESET -->
+  <div class="reset-row">
+    <button class="btn-reset" onclick="resetS5()">🔄 RESET</button>
+  </div>
+</div>
+
+<!-- ── SLIDE 6: NUMBER GRID EXPLAIN ── -->
+<div class="slide" id="s6">
+  <h2 class="sh sh-lg" style="color:var(--blue)">🔢 NUMBER GRID CODE (Exercise 3)</h2>
+  <div style="display:flex;gap:18px;flex-wrap:wrap;justify-content:center;width:100%">
+    <div class="card glow-blue" style="max-width:380px;flex-shrink:0;display:flex;flex-direction:column;align-items:center">
+      <p style="font-size:16px;text-align:center;margin-bottom:10px;color:var(--muted)">Tap a letter to find its code!</p>
+      <table class="num-grid" id="ngExplain">
+        <tr><td class="rh">1</td><td class="lc" data-c="1" data-r="1">A</td><td class="lc" data-c="2" data-r="1">B</td><td class="lc" data-c="3" data-r="1">C</td><td class="lc" data-c="4" data-r="1">D</td><td class="lc" data-c="5" data-r="1">E</td></tr>
+        <tr><td class="rh">2</td><td class="lc" data-c="1" data-r="2">F</td><td class="lc" data-c="2" data-r="2">G</td><td class="lc" data-c="3" data-r="2">H</td><td class="lc" data-c="4" data-r="2">I</td><td class="lc" data-c="5" data-r="2">J</td></tr>
+        <tr><td class="rh">3</td><td class="lc" data-c="1" data-r="3">K</td><td class="lc" data-c="2" data-r="3">L</td><td class="lc" data-c="3" data-r="3">M</td><td class="lc" data-c="4" data-r="3">N</td><td class="lc" data-c="5" data-r="3">O</td></tr>
+        <tr><td class="rh">4</td><td class="lc" data-c="1" data-r="4">P</td><td class="lc" data-c="2" data-r="4">Q</td><td class="lc" data-c="3" data-r="4">R</td><td class="lc" data-c="4" data-r="4">S</td><td class="lc" data-c="5" data-r="4">T</td></tr>
+        <tr><td class="rh">5</td><td class="lc" data-c="1" data-r="5">U</td><td class="lc" data-c="2" data-r="5">V</td><td class="lc" data-c="3" data-r="5">W</td><td class="lc" data-c="4" data-r="5">X</td><td class="lc" data-c="5" data-r="5">Y</td></tr>
+        <tr><td></td><td class="ch">1</td><td class="ch">2</td><td class="ch">3</td><td class="ch">4</td><td class="ch">5</td></tr>
+      </table>
+      <div id="ng-explain-demo" style="text-align:center;margin-top:10px;font-size:17px;color:var(--purple);min-height:28px">Tap any letter!</div>
+    </div>
+    <div style="flex:1;min-width:260px;display:flex;flex-direction:column;gap:14px">
+      <div class="card glow-gold">
+        <h3 style="font-size:19px;color:var(--gold);margin-bottom:10px">📋 The Rules:</h3>
+        <div style="font-size:17px;line-height:1.9">
+          1. Find the letter on the grid<br>
+          2. Go <span style="color:var(--red);font-weight:800">⬇ DOWN</span> → red number = <span style="color:var(--red);font-weight:800;font-size:20px">column</span><br>
+          3. Go <span style="color:var(--blue);font-weight:800">⬅ LEFT</span> → blue number = <span style="color:var(--blue);font-weight:800;font-size:20px">row</span><br>
+          4. Write <span style="color:var(--red);font-weight:800">RED first</span>, then <span style="color:var(--blue);font-weight:800">BLUE</span>
+        </div>
+        <div class="how-box" style="margin-top:10px">
+          <span style="color:var(--muted);font-size:15px">Letter <strong style="color:var(--text)">H</strong> → column</span>
+          <span style="color:var(--red);font-weight:800;font-size:22px"> 3</span>
+          <span style="color:var(--muted);font-size:15px">, row</span>
+          <span style="color:var(--blue);font-weight:800;font-size:22px"> 2</span>
+          <span style="color:var(--muted);font-size:15px"> → code = </span>
+          <span style="font-family:'Courier Prime',monospace;font-size:24px">
+            <span style="color:var(--red)">3</span><span style="color:var(--blue)">2</span>
+          </span>
+        </div>
+      </div>
+      <div class="tip">
+        ✏️ <strong>Try it!</strong> What is the code for the letter <strong>A</strong>?<br>
+        <span style="color:var(--muted);font-size:15px">(Hint: tap A on the grid!)</span>
+      </div>
+      <div class="card" style="text-align:center">
+        <p style="font-size:16px;color:var(--muted);margin-bottom:8px">Answer for A:</p>
+        <button class="btn btn-outline-green" style="font-size:18px;padding:10px 24px" onclick="showACode()">Reveal</button>
+        <div id="a-code" style="display:none;font-family:'Courier Prime',monospace;font-size:28px;margin-top:8px">
+          A = <span style="color:var(--red)">1</span><span style="color:var(--blue)">1</span> = 11
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- RESET -->
+  <div class="reset-row">
+    <button class="btn-reset" onclick="resetS6()">🔄 RESET</button>
+  </div>
+</div>
+
+<!-- ── SLIDE 7: EXERCISE 3 – DECODE NUMBERS ── -->
+<div class="slide" id="s7">
+  <h2 class="sh sh-lg" style="color:var(--purple)">🔢 DECODE THE NUMBERS!</h2>
+  <div style="display:flex;gap:16px;flex-wrap:wrap;width:100%;justify-content:center">
+    <!-- Small grid -->
+    <div class="card" style="max-width:320px;flex-shrink:0;display:flex;flex-direction:column;align-items:center">
+      <p style="font-size:14px;color:var(--muted);margin-bottom:8px;text-align:center">Tap a number pair, then find the letter!</p>
+      <table class="num-grid" id="ng7" style="font-size:19px">
+        <tr><td class="rh" style="font-size:17px">1</td><td class="lc" data-c="1" data-r="1">A</td><td class="lc" data-c="2" data-r="1">B</td><td class="lc" data-c="3" data-r="1">C</td><td class="lc" data-c="4" data-r="1">D</td><td class="lc" data-c="5" data-r="1">E</td></tr>
+        <tr><td class="rh" style="font-size:17px">2</td><td class="lc" data-c="1" data-r="2">F</td><td class="lc" data-c="2" data-r="2">G</td><td class="lc" data-c="3" data-r="2">H</td><td class="lc" data-c="4" data-r="2">I</td><td class="lc" data-c="5" data-r="2">J</td></tr>
+        <tr><td class="rh" style="font-size:17px">3</td><td class="lc" data-c="1" data-r="3">K</td><td class="lc" data-c="2" data-r="3">L</td><td class="lc" data-c="3" data-r="3">M</td><td class="lc" data-c="4" data-r="3">N</td><td class="lc" data-c="5" data-r="3">O</td></tr>
+        <tr><td class="rh" style="font-size:17px">4</td><td class="lc" data-c="1" data-r="4">P</td><td class="lc" data-c="2" data-r="4">Q</td><td class="lc" data-c="3" data-r="4">R</td><td class="lc" data-c="4" data-r="4">S</td><td class="lc" data-c="5" data-r="4">T</td></tr>
+        <tr><td class="rh" style="font-size:17px">5</td><td class="lc" data-c="1" data-r="5">U</td><td class="lc" data-c="2" data-r="5">V</td><td class="lc" data-c="3" data-r="5">W</td><td class="lc" data-c="4" data-r="5">X</td><td class="lc" data-c="5" data-r="5">Y</td></tr>
+        <tr><td></td><td class="ch" style="font-size:17px">1</td><td class="ch" style="font-size:17px">2</td><td class="ch" style="font-size:17px">3</td><td class="ch" style="font-size:17px">4</td><td class="ch" style="font-size:17px">5</td></tr>
+      </table>
+    </div>
+    <!-- Messages -->
+    <div style="flex:1;min-width:280px;display:flex;flex-direction:column;gap:14px">
+      <div class="card glow-green">
+        <p style="font-size:16px;color:var(--muted);margin-bottom:8px">📜 <strong>Message 1:</strong></p>
+        <div class="num-codes" id="m1codes"></div>
+        <div style="text-align:center;margin-top:12px">
+          <button class="btn btn-outline-green" style="font-size:18px;padding:10px 24px" onclick="revealMsg(1)">🔍 Reveal Message 1</button>
+        </div>
+        <div id="msg1result"></div>
+        <div id="msg1action" style="display:none;font-size:20px;text-align:center;margin-top:8px">Now everyone <strong>DO IT!</strong> 🤣</div>
+      </div>
+      <div class="card glow-blue">
+        <p style="font-size:16px;color:var(--muted);margin-bottom:8px">📜 <strong>Message 2:</strong></p>
+        <div class="num-codes" id="m2codes"></div>
+        <div style="text-align:center;margin-top:12px">
+          <button class="btn btn-outline-gold" style="font-size:18px;padding:10px 24px" onclick="revealMsg(2)">🔍 Reveal Message 2</button>
+        </div>
+        <div id="msg2result"></div>
+        <div id="msg2action" style="display:none;font-size:20px;text-align:center;margin-top:8px">Can you <strong>DO IT</strong> together? 🎵😄</div>
+      </div>
+    </div>
+  </div>
+  <!-- RESET -->
+  <div class="reset-row">
+    <button class="btn-reset" onclick="resetS7()">🔄 RESET</button>
+  </div>
+</div>
+
+<!-- ── SLIDE 8: BONUS + WRAP-UP ── -->
+<div class="slide" id="s8">
+  <h2 class="sh sh-lg" style="color:var(--gold)">⭐ BONUS: ENCODE YOUR NAME!</h2>
+  <div class="card glow-gold" style="max-width:680px;text-align:center">
+    <p style="font-size:19px;margin-bottom:12px">Type your name → see it in <span style="color:var(--gold)">Caesar's Code</span>!</p>
+    <input class="name-inp" id="nameInp" type="text" maxlength="12" placeholder="YOUR NAME…" oninput="encodeName()">
+    <div style="font-size:17px;color:var(--muted);margin:8px 0">↓ Secret code:</div>
+    <div class="enc-out" id="nameOut">? ? ? ? ?</div>
+  </div>
+  <div class="card glow-green" style="max-width:680px">
+    <h3 class="sh sh-md" style="color:var(--green);margin-bottom:14px">✅ TODAY WE LEARNED:</h3>
+    <div class="summary-row">
+      🔐 What a <strong>secret code</strong> is<br>
+      🏛️ About <strong>Julius Caesar</strong> and ancient secret messages<br>
+      ⚔️ How to use <strong>Caesar's Letter Code</strong> (letter swapping)<br>
+      🔢 How to use the <strong>Number Grid Code</strong> (red + blue numbers)<br>
+      🧩 How to <strong>encode</strong> and <strong>decode</strong> messages
+    </div>
+  </div>
+  <div style="text-align:center;font-size:26px;margin-top:4px">
+    🕵️ You are now official <strong style="color:var(--green)">Secret Code Agents!</strong> 🕵️
+  </div>
+  <!-- RESET -->
+  <div class="reset-row">
+    <button class="btn-reset" onclick="resetS8()">🔄 RESET</button>
+  </div>
+</div>
+
+</div><!-- end slide-container -->
+
+<!-- BOTTOM NAV -->
+<div class="bot-nav">
+  <button class="nav-btn btn-prev" id="prevBtn" onclick="go(-1)" disabled>← BACK</button>
+  <div class="slide-label" id="slabel">Welcome</div>
+  <button class="nav-btn btn-next" id="nextBtn" onclick="go(1)">NEXT →</button>
+</div>
+
+<script>
+// ═══ CAESAR MAP ═══
+const CM = {A:'N',B:'O',C:'P',D:'Q',E:'R',F:'S',G:'T',H:'U',I:'V',J:'W',K:'X',L:'Y',M:'Z',
+            N:'A',O:'B',P:'C',Q:'D',R:'E',S:'F',T:'G',U:'H',V:'I',W:'J',X:'K',Y:'L',Z:'M'};
+
+// ═══ GRID LOOKUP ═══
+const GRID = [['A','B','C','D','E'],['F','G','H','I','J'],
+              ['K','L','M','N','O'],['P','Q','R','S','T'],['U','V','W','X','Y']];
+function decode(code){ return GRID[+code[1]-1][+code[0]-1]; }
+
+// ═══ SLIDE NAV ═══
+const TOTAL = 8;
+const LABELS = ['🏠 Welcome','💭 Warm-Up','📖 Read & Listen','⚔️ Caesar\'s Code','🔓 Decode Exercise 2','🔢 Number Grid Code','🧩 Decode Exercise 3','⭐ Bonus & Wrap-Up'];
+let cur = 1;
+
+function go(d){
+  const next = cur + d;
+  if(next<1||next>TOTAL) return;
+  document.getElementById('s'+cur).classList.remove('active');
+  cur = next;
+  document.getElementById('s'+cur).classList.add('active');
+  updateNav();
+  if(cur===5 && !s5init) initS5();
+  if(cur===7 && !s7init) initS7();
+}
+function updateNav(){
+  document.getElementById('prevBtn').disabled = cur===1;
+  document.getElementById('nextBtn').disabled = cur===TOTAL;
+  document.getElementById('sc').textContent = cur+' / '+TOTAL;
+  document.getElementById('slabel').textContent = LABELS[cur-1];
+  document.getElementById('pf').style.width = (cur/TOTAL*100)+'%';
+}
+
+// ═══ SLIDE 2: WARM-UP ═══
+function warmup(t){
+  const el = document.getElementById('warmup-resp');
+  el.style.display = 'block';
+  el.textContent = t==='yes' ? '🎉 Amazing! You are already a secret agent!' : '😄 No problem! You will learn today!';
+  el.style.color = t==='yes' ? 'var(--green)' : 'var(--gold)';
+}
+
+function resetS2(){
+  const el = document.getElementById('warmup-resp');
+  el.style.display = 'none';
+  el.textContent = '';
+}
+
+// ═══ SLIDE 4: CIPHER TABLE ═══
+document.querySelectorAll('#ctbl td').forEach(td=>{
+  td.addEventListener('click',()=>{
+    const L=td.textContent, P=CM[L]||'?';
+    document.getElementById('cipher-demo').innerHTML =
+      `<span style="color:var(--gold);font-family:'Courier Prime',monospace;font-size:32px">${L}</span>
+       <span style="font-size:26px;margin:0 8px"> ↔ </span>
+       <span style="color:var(--green);font-family:'Courier Prime',monospace;font-size:32px">${P}</span>
+       <span style="color:var(--muted);font-size:18px;margin-left:12px">${L} and ${P} are secret partners!</span>`;
+    document.querySelectorAll('#ctbl td').forEach(t=>t.classList.remove('hi'));
+    document.querySelectorAll('#ctbl td').forEach(t=>{
+      if(t.textContent===L||t.textContent===P) t.classList.add('hi');
+    });
+  });
+});
+
+function showDog(){
+  document.getElementById('dog-answer').innerHTML =
+    `<div style="font-family:'Courier Prime',monospace;font-size:34px;color:var(--green)">Q B T</div>
+     <div style="color:var(--muted);font-size:14px">D→Q, O→B, G→T</div>`;
+  confetti();
+}
+
+function resetS4(){
+  document.getElementById('cipher-demo').textContent = '👆 Tap any letter to see its secret partner!';
+  document.querySelectorAll('#ctbl td').forEach(t=>t.classList.remove('hi'));
+  document.getElementById('dog-answer').innerHTML =
+    '<button class="btn btn-outline-green" onclick="showDog()">Show Answer</button>';
+}
+
+// ═══ SLIDE 5: DECODER ═══
+let s5init = false;
+let revealIndex = 0;
+let allCards = [];
+
+function initS5(){
+  s5init = true;
+  const words = 'FGNAQ BA LBHE YRSG YRT'.split(' ');
+  const container = document.getElementById('enc-msg');
+  
+  words.forEach((word)=>{
+    const grp = document.createElement('div');
+    grp.className = 'word-grp';
+    word.split('').forEach(letter=>{
+      const decoded = CM[letter]||letter;
+      const card = document.createElement('div');
+      card.className = 'lcard';
+      card.innerHTML = `<div class="lcard-inner"><div class="lfront">${letter}</div><div class="lback">${decoded}</div></div>`;
+      card.addEventListener('click',()=>{ card.classList.toggle('flipped'); checkAllFlipped(); });
+      grp.appendChild(card);
+      allCards.push(card);
+    });
+    container.appendChild(grp);
+  });
+}
+
+function checkAllFlipped(){
+  if(allCards.every(c=>c.classList.contains('flipped'))) setTimeout(showResult5, 400);
+}
+
+function revealOneByOne(){
+  if(revealIndex < allCards.length){
+    allCards[revealIndex].classList.add('flipped');
+    revealIndex++;
+    if(revealIndex < allCards.length) setTimeout(revealOneByOne, 200);
+    else setTimeout(showResult5, 600);
+  }
+}
+
+function revealAll5(){
+  allCards.forEach(c=>c.classList.add('flipped'));
+  setTimeout(showResult5, 600);
+}
+
+function showResult5(){
+  document.getElementById('full-decoded').textContent = 'STAND ON YOUR LEFT LEG';
+  document.getElementById('decoded-result').style.display = 'block';
+  confetti();
+}
+
+function resetS5(){
+  allCards.forEach(c=>c.classList.remove('flipped'));
+  revealIndex = 0;
+  document.getElementById('decoded-result').style.display = 'none';
+  document.getElementById('full-decoded').textContent = '';
+}
+
+// ═══ SLIDE 6: EXPLAIN GRID ═══
+document.querySelectorAll('#ngExplain .lc').forEach(cell=>{
+  cell.addEventListener('click',()=>{
+    const c=cell.dataset.c, r=cell.dataset.r;
+    document.querySelectorAll('#ngExplain .lc').forEach(x=>x.classList.remove('hi','chi','rhi'));
+    document.querySelectorAll(`#ngExplain .lc[data-c="${c}"]`).forEach(x=>x.classList.add('chi'));
+    document.querySelectorAll(`#ngExplain .lc[data-r="${r}"]`).forEach(x=>x.classList.add('rhi'));
+    cell.classList.remove('chi','rhi'); cell.classList.add('hi');
+    document.getElementById('ng-explain-demo').innerHTML =
+      `<strong style="color:var(--text)">${cell.textContent}</strong> = 
+       <span style="color:var(--red)">${c}</span><span style="color:var(--blue)">${r}</span>
+       <span style="color:var(--muted);font-size:14px"> (col ${c}, row ${r})</span>`;
+  });
+});
+
+function showACode(){ document.getElementById('a-code').style.display='block'; }
+
+function resetS6(){
+  document.querySelectorAll('#ngExplain .lc').forEach(x=>x.classList.remove('hi','chi','rhi'));
+  document.getElementById('ng-explain-demo').textContent = 'Tap any letter!';
+  document.getElementById('a-code').style.display = 'none';
+}
+
+// ═══ SLIDE 7: NUMBER GRID EXERCISE ═══
+let s7init = false;
+
+const MSG1 = [
+  {code:'34',l:'R'},{code:'15',l:'U'},{code:'21',l:'B'},{sp:true},
+  {code:'55',l:'Y'},{code:'53',l:'O'},{code:'15',l:'U'},{code:'34',l:'R'},{sp:true},
+  {code:'54',l:'T'},{code:'15',l:'U'},{code:'33',l:'M'},{code:'33',l:'M'},{code:'55',l:'Y'}
+];
+const MSG2 = [
+  {code:'44',l:'S'},{code:'42',l:'I'},{code:'43',l:'N'},{code:'22',l:'G'},{sp:true},
+  {code:'11',l:'A'},{sp:true},
+  {code:'44',l:'S'},{code:'53',l:'O'},{code:'43',l:'N'},{code:'22',l:'G'}
+];
+
+function initS7(){
+  s7init = true;
+  buildCodes('m1codes', MSG1, 1);
+  buildCodes('m2codes', MSG2, 2);
+
+  document.querySelectorAll('#ng7 .lc').forEach(cell=>{
+    cell.addEventListener('click',()=>{
+      const c=cell.dataset.c, r=cell.dataset.r;
+      document.querySelectorAll('#ng7 .lc').forEach(x=>x.classList.remove('hi','chi','rhi'));
+      document.querySelectorAll(`#ng7 .lc[data-c="${c}"]`).forEach(x=>x.classList.add('chi'));
+      document.querySelectorAll(`#ng7 .lc[data-r="${r}"]`).forEach(x=>x.classList.add('rhi'));
+      cell.classList.remove('chi','rhi'); cell.classList.add('hi');
+    });
+  });
+}
+
+function buildCodes(id, data, msgNum){
+  const cont = document.getElementById(id);
+  data.forEach(item=>{
+    if(item.sp){ const d=document.createElement('div'); d.className='spacer'; cont.appendChild(d); return; }
+    const wrap = document.createElement('div'); wrap.className='ncp';
+    const btn = document.createElement('button'); btn.className='ncbtn';
+    btn.innerHTML = `<span style="color:var(--red)">${item.code[0]}</span><span style="color:var(--blue)">${item.code[1]}</span>`;
+    const ltr = document.createElement('div'); ltr.className='ncltr'; ltr.textContent='?';
+    btn.addEventListener('click',()=>{
+      ltr.textContent = item.l;
+      btn.classList.add('solved');
+      const c=item.code[0], r=item.code[1];
+      document.querySelectorAll('#ng7 .lc').forEach(x=>x.classList.remove('hi','chi','rhi'));
+      const target = document.querySelector(`#ng7 .lc[data-c="${c}"][data-r="${r}"]`);
+      if(target){ 
+        document.querySelectorAll(`#ng7 .lc[data-c="${c}"]`).forEach(x=>x.classList.add('chi'));
+        document.querySelectorAll(`#ng7 .lc[data-r="${r}"]`).forEach(x=>x.classList.add('rhi'));
+        target.classList.remove('chi','rhi'); target.classList.add('hi');
+      }
+    });
+    wrap.appendChild(btn); wrap.appendChild(ltr); cont.appendChild(wrap);
+  });
+}
+
+function revealMsg(n){
+  const data = n===1 ? MSG1 : MSG2;
+  const result = document.getElementById('msg'+n+'result');
+  const action = document.getElementById('msg'+n+'action');
+  const text = data.map(x=>x.sp?' ':x.l).join('');
+  result.textContent = text;
+  result.style.display = 'block';
+  action.style.display = 'block';
+  document.querySelectorAll(`#m${n}codes .ncltr`).forEach((el,i)=>{
+    const nonSpace = data.filter(x=>!x.sp);
+    if(nonSpace[i]) el.textContent = nonSpace[i].l;
+  });
+  document.querySelectorAll(`#m${n}codes .ncbtn`).forEach(b=>b.classList.add('solved'));
+  confetti();
+}
+
+function resetS7(){
+  // Reset both messages
+  [1,2].forEach(n=>{
+    document.getElementById('msg'+n+'result').style.display = 'none';
+    document.getElementById('msg'+n+'result').textContent = '';
+    document.getElementById('msg'+n+'action').style.display = 'none';
+    document.querySelectorAll(`#m${n}codes .ncltr`).forEach(el=>el.textContent='?');
+    document.querySelectorAll(`#m${n}codes .ncbtn`).forEach(b=>b.classList.remove('solved'));
+  });
+  // Clear grid highlights
+  document.querySelectorAll('#ng7 .lc').forEach(x=>x.classList.remove('hi','chi','rhi'));
+}
+
+// ═══ SLIDE 8: NAME ENCODER ═══
+function encodeName(){
+  const v = document.getElementById('nameInp').value.toUpperCase();
+  const out = v.split('').map(c=>CM[c]||c).join(' ');
+  document.getElementById('nameOut').textContent = out || '? ? ? ? ?';
+}
+
+function resetS8(){
+  document.getElementById('nameInp').value = '';
+  document.getElementById('nameOut').textContent = '? ? ? ? ?';
+}
+
+// ═══ CONFETTI ═══
+function confetti(){
+  const cols=['#d4af37','#b5860d','#8b2e1a','#6a8fa8','#9b72af','#c46a6a'];
+  for(let i=0;i<50;i++){
+    setTimeout(()=>{
+      const p=document.createElement('div');
+      p.className='cfpce';
+      p.style.left=Math.random()*100+'vw';
+      p.style.top='-16px';
+      p.style.background=cols[Math.floor(Math.random()*cols.length)];
+      p.style.animationDuration=(1.8+Math.random()*2)+'s';
+      p.style.animationDelay=Math.random()*0.6+'s';
+      p.style.borderRadius=Math.random()>.5?'50%':'2px';
+      p.style.transform=`rotate(${Math.random()*360}deg)`;
+      document.body.appendChild(p);
+      setTimeout(()=>p.remove(),4200);
+    },i*40);
+  }
+}
+
+// ═══ INIT ═══
+updateNav();
+</script>
+</body>
+</html>
